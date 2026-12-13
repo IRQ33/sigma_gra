@@ -8,6 +8,7 @@
 #include <string>
 #include <SDL3/SDL.h>
 #include "objects/game_object.hpp"
+#include "objects/tree.hpp"
 #include "objects/player/player.hpp"
 #include "world/world.hpp"
 
@@ -26,6 +27,7 @@ struct Camera {
 };
 
 class game {
+    bool debug = true;
     Uint64 lastTime;
     constexpr static std::string NAME = "GAME";
     constexpr static int WIDTH = 1920;
@@ -39,8 +41,7 @@ class game {
     void draw(float delta);
     std::optional<World> world_;
     Camera camera_{glm::vec2{0,0},glm::vec2{WIDTH,HEIGHT}};
-    Player player_ {{0,0}};
-
+    Player player_ {{0,0},&debug};
 public:
 
     void run();

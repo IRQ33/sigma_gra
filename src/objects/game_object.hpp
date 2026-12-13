@@ -12,16 +12,23 @@ struct Camera;
 
 class game_object {
 public:
+    game_object(glm::vec2 pos):pos(pos) {
+
+    }
     float width{32.f};
     float height{32.f};
     virtual ~game_object() = default;
+    int health;
 
     int animationKey{};
     std::vector<TEXTURES::TEXTURE> textures;
 
     glm::vec2 pos;
 
-    void render(SDL_Renderer* renderer, const Camera &camera) const;
+    virtual void render(SDL_Renderer* renderer, const Camera &camera) const=0;
+    void basic_render(SDL_Renderer* renderer, const Camera &camera) const;
+    bool isDead() const;
+
 };
 
 

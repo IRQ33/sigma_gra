@@ -7,8 +7,8 @@
 #include "glm/detail/func_geometric.inl"
 
 
-void Player::draw(SDL_Renderer *renderer, const Camera &camera) const {
-    render(renderer,camera);
+void Player::render(SDL_Renderer *renderer, const Camera &camera) const{
+    basic_render(renderer,camera);
 }
 
 void Player::getInput() {
@@ -25,8 +25,26 @@ void Player::getInput() {
 
 void Player::update(float delta, Camera& camera) {
     getInput();
-    pos.x+=velocity.x*SPEED*delta;
-    pos.y+=velocity.y*SPEED*delta;
+    float moveX;
+    float moveY;
+    if (!*test) {
+        moveX = velocity.x*SPEED*delta;
+        moveY = velocity.y*SPEED*delta;
+    }else {
+        moveX = velocity.x*TEST_SPEED*delta;
+        moveY = velocity.y*TEST_SPEED*delta;
+    }
+    pos.x+=moveX;
+    pos.y+=moveY;
+
+    if (moveY<0) {
+        this->animationKey=1;
+    }else if (moveX>0) {
+        this->animationKey = 2;
+    }else {
+        animationKey=0;
+    }
+
     camera.pos = pos + glm::vec2(width, height) / 2.0f - camera.size / 2.0f;
 }
 

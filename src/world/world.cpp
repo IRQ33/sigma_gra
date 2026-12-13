@@ -41,7 +41,6 @@ void World::generateMore(glm::vec2 pos) {
         }
     }
 
-
     std::erase_if(chunks, [&](const Chunk& c) {
     glm::ivec2 cc = toChunk({c.x, c.y});
     glm::ivec2 d = glm::abs(cc - newC);
@@ -53,6 +52,9 @@ void World::generateMore(glm::vec2 pos) {
 void World::update(float delta, SDL_Renderer *renderer, Camera &camera) const {
     for (const Chunk& c : chunks) {
         c.render(renderer,camera);
+    }
+    for (const Chunk& c :chunks) {
+        c.render_objects(renderer,camera);
     }
 }
 

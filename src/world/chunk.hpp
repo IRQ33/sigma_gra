@@ -7,7 +7,11 @@
 #include "SDL3/SDL.h"
 #include <string>
 #include <print>
+#include <random>
+#include <memory>
+#include "../objects/game_object.hpp"
 #include "../utils/PerlinNoise.hpp"
+#include <climits>
 
 struct Camera;
 
@@ -15,23 +19,39 @@ enum TILES {
     GRASS1,GRASS2,SAND1,SAND2,WATER1,WATER2
 };
 
-static   siv::PerlinNoise noise{2};
+
+
 
 class Chunk {
+    std::optional<siv::PerlinNoise> noise;
+
+    int toInt(std::string &s) {
+        int a =0;
+        for (char c : s) {
+            a=(a+('a'-c))%INT_MAX;
+        }
+        return a;
+    }
 
 public:
+    std::mt19937 mt{1928};
+
     float x{};
     float y{};
     std::string seed;
     SDL_FRect rect;
+    std::vector<std::unique_ptr<game_object>> objects;
+
     Chunk(float dx, float dy) : x{dx}, y{dy} {
+        noise.emplace(2);
         generate();
         rect = {dx,dy,SIZE,SIZE};
         std::println("Created at X: {}, Y: {}",dx,dy);
 
     }
+
     Chunk(float dx, float dy, const std::string& seed) : x{dx}, y{dy},seed(seed) {
-        generate(seed);
+        noise.emplace(toInt(this->seed));
         rect = {dx,dy,SIZE,SIZE};
     }
 
@@ -40,12 +60,12 @@ public:
     constexpr static int CHUNK_SIZE=SIZE*TILE_SIZE;
 
     void render(SDL_Renderer *renderer, Camera &camera) const;
+    void render_objects(SDL_Renderer *renderer, Camera &camera) const;
 
     [[nodiscard]] bool hasSameCords(const Chunk& chunk) const;
 private:
     void generate();
-    void generate(std::string s);
-    static TILES generateTile(float dx, float dy);
+     TILES generateTile(float dx, float dy);
     TILES tiles_[SIZE][SIZE] = {};
 
 };

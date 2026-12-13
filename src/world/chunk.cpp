@@ -7,6 +7,8 @@
 #include "../game.hpp"
 #include "../Texture_atlas.hpp"
 #include "../utils/PerlinNoise.hpp"
+#include <random>
+
 
 SDL_FRect& getTexture(TILES tiles) {
     TEXTURES::TEXTURE texture_;
@@ -48,6 +50,12 @@ void Chunk::render(SDL_Renderer *renderer, Camera& camera) const {
         }
     }
 }
+void Chunk::render_objects(SDL_Renderer *renderer, Camera &camera) const {
+    for (const auto& obj : objects) {
+        obj->render(renderer,camera);
+    }
+}
+
 
 void Chunk::generate() {
     const int baseX = static_cast<int>(x)/TILE_SIZE;
@@ -58,19 +66,34 @@ void Chunk::generate() {
         }
     }
 }
-void Chunk::generate(std::string s) {
-    for (int dx=0;dx<SIZE;dx++) {
-        for (int dy=0;dy<SIZE;dy++) {
-            this->tiles_[dx][dy] = generateTile(dx+this->x,dy+this->y);
-        }
-    }
-}
 
 TILES Chunk::generateTile(float dx, float dy) {
-    float n = noise.octave2D_01(dx * 0.05f, dy * 0.05f, 4);
-    if (n < 0.35f) return WATER1;
-    if (n < 0.42f) return SAND1;
-    return GRASS1;
+    float n = noise.value().noise2D(dx * 0.15f, dy * 0.15f);
+    float biome = noise.value().noise2D(dx * 0.04f, dy * 0.04f);
+
+    float trees = noise.value().noise2D_01(dx*0.3,dy*0.3);
+    TILES tile;
+
+    if (n < -0.25f) {
+        tile = WATER1;
+    }else if (n < -0.15f) {
+        tile = SAND2;
+    }else if (biome < -0.3f) {
+        tile = GRASS1;
+    }else if (biome < 0.3f) {
+        tile = GRASS2;
+    }else {
+        tile = WATER2;
+    }
+
+    if (tile==GRASS1 || tile==GRASS2) {
+        //static std::uniform_int_distribution dist(0, 4);
+        //if (dist(mt)==2) {
+        if (trees<0.32f){
+            objects.push_back(std::make_unique<tree>(glm::vec2{dx*TILE_SIZE, (dy+1)*TILE_SIZE-tree::HEIGHT}));         }
+    }
+
+    return tile;
 }
 
 bool Chunk::hasSameCords(const Chunk &chunk) const {

@@ -11,10 +11,6 @@
 
 void game::run() {
 
-    float octave1 = noise.octave2D(1230*0.01,1321*0.01,4);
-    float octave2 = noise.octave2D(1230*0.01,1321*0.01,4);
-    std::println("Euals: {}",octave1==octave2);
-
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR,"Error with initing: %s",SDL_GetError());
     }
@@ -36,15 +32,15 @@ void game::run() {
         SDL_Quit();
         return;
     }
-    Texture_atlas::atlas().load("atlas.png",renderer_);
-    this->texture_ = loadTexture("file.png",renderer_);
+    Texture_atlas::atlas().load("assets/spritebatch.png",renderer_);
+    this->texture_ = loadTexture("assets/file.png",renderer_);
     world_ = {200,200};
     running = true;
     lastTime = SDL_GetTicksNS();
 
     while (running) {
         Uint64 currentTime = SDL_GetTicksNS();
-        double delta = static_cast<double>(currentTime-lastTime)/SDL_NS_PER_SECOND;
+        float delta = static_cast<float>(currentTime-lastTime)/SDL_NS_PER_SECOND;
         lastTime = currentTime;
         if (delta > 0.1) {
             delta = 0.1;
@@ -76,10 +72,12 @@ void game::draw(float delta) {
     SDL_RenderClear(renderer_);
 
     world_.value().update(delta,renderer_,camera_);
-    player_.draw(renderer_,camera_);
-
+    player_.render(renderer_,camera_);
     SDL_SetRenderDrawColor(renderer_, 255, 255, 255, 255);
-    SDL_RenderDebugTextFormat(renderer_, 24.0f, 48.0f, "Chunks: %llu",(unsigned long long) world_->chunks.size());
+    if (debug) {
+        SDL_RenderDebugTextFormat(renderer_, 24.0f, 24.0f, "Chunks: %llu",(unsigned long long) world_.value().chunks.size());
+        SDL_RenderDebugTextFormat(renderer_, 24.0f, 48.0f, "Velocity: %llu : %llu",(unsigned long long) player_.velocity.x, (unsigned long long) player_.velocity.y);
+    }
     SDL_RenderPresent(renderer_);
 
 }

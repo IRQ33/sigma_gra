@@ -61,6 +61,10 @@ target_include_directories(imgui PUBLIC
 )
 target_link_libraries(imgui PUBLIC SDL3::SDL3)
 
+set(ASSETS_DIR ${CMAKE_SOURCE_DIR}/assets)
+
+file(GLOB_RECURSE ASSET_FILES ${ASSETS_DIR}/*)
+
 
 add_executable(game
         src/main.cpp
@@ -77,6 +81,8 @@ add_executable(game
         src/world/world.hpp
         src/objects/player/player.cpp
         src/objects/player/player.hpp
+        src/objects/tree.cpp
+        src/objects/tree.hpp
 )
 
 target_link_libraries(game PRIVATE
@@ -85,3 +91,8 @@ target_link_libraries(game PRIVATE
         glm
 )
 
+add_custom_command(TARGET game POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:game>/assets
+)

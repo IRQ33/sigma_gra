@@ -12,7 +12,9 @@
 namespace TEXTURES {
     enum TEXTURE {
         PLAYER_B, PLAYER_L,PLAYER_R,
-        GRASS1,GRASS2, WATER1, WATER2, SAND1,SAND2,NOTHING
+        GRASS1,GRASS2, WATER1, WATER2, SAND1,SAND2,NOTHING,
+        TREE_PART1,TREE_PART2,
+        CHEST
     };
 }
 
@@ -36,7 +38,10 @@ class Texture_atlas {
         {TEXTURES::TEXTURE::WATER2, {3,1}},
         {TEXTURES::TEXTURE::SAND1, {4,1}},
         {TEXTURES::TEXTURE::SAND2, {5,1}},
-        {TEXTURES::TEXTURE::NOTHING, {6,1}}
+        {TEXTURES::TEXTURE::NOTHING, {6,1}},
+        {TEXTURES::TEXTURE::TREE_PART1, {0,2}},
+        {TEXTURES::TEXTURE::TREE_PART2, {1,2}},
+        {TEXTURES::TEXTURE::CHEST, {0,3}},
     };
 public:
     std::map<TEXTURES::TEXTURE,SDL_FRect> textures_;
@@ -61,6 +66,7 @@ public:
         SDL_FRect rect ={static_cast<float>(point.x*SIZE),static_cast<float>(point.y*SIZE),SIZE,SIZE};
         return rect;
     }
+
     SDL_Texture* getTexture() {
         return texture_;
     }

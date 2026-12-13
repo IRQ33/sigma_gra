@@ -10,18 +10,24 @@
 struct Camera;
 
 class Player : public game_object{
-    glm::vec2 velocity;
-
 public:
-    Player(glm::vec2 pos_) {
+    glm::vec2 velocity;
+    int health = 100;
+    int hitAttack = 10;
+    bool* test;
+    Player(glm::vec2 pos_, bool* test) : game_object(pos_) {
         this->pos = pos_;
+        this->test = test;
         init();
     }
+
     static constexpr int MAX_SPEED = 1000;
-    static constexpr int SPEED=500;
+    static constexpr int TEST_SPEED=500;
+    static constexpr int SPEED=100;
 
     void update(float delta, Camera& camera);
-    void draw(SDL_Renderer* renderer, const Camera &camera) const;
+
+    void render(SDL_Renderer *renderer, const Camera &camera) const override;
     void getInput();
     void init();
 };
