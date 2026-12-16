@@ -21,8 +21,7 @@ struct Camera {
         return (w - pos) * zoom;
     }
     glm::vec2 toRenderer() const {
-        //return {std::round(pos.x),std::round(pos.y)};
-        return pos;
+        return {std::round(pos.x),std::round(pos.y)};
     }
 };
 

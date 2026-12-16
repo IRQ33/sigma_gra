@@ -63,7 +63,7 @@ void game::update(float delta) {
         if (event_.type == SDL_EVENT_KEY_DOWN) {
         }
     }
-    player_.update(delta,camera_);
+    player_.update(delta,camera_,world_.value());
     world_.value().generateMore(player_.pos);
 }
 

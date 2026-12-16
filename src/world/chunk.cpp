@@ -31,6 +31,9 @@ SDL_FRect& getTexture(TILES tiles) {
         case TILES::WATER2:
             texture_ = TEXTURES::TEXTURE::WATER2;
             break;
+        case TILES::UNKNOWN:
+            texture_ = TEXTURES::TEXTURE::NOTHING;
+            break;
     }
 
     return Texture_atlas::atlas().textures_[texture_];
@@ -99,5 +102,20 @@ TILES Chunk::generateTile(float dx, float dy) {
 bool Chunk::hasSameCords(const Chunk &chunk) const {
     return this->x==chunk.x && this->y==chunk.y;
 }
+
+TILES Chunk::getTile(const glm::vec2 pos) const {
+    auto newPos = toTiles(glm::vec2{pos.x-this->x,pos.y-this->y});
+    return tiles_[static_cast<int>(newPos.x)][static_cast<int>(newPos.y)];
+
+}
+glm::vec2 Chunk::toTiles(const glm::vec2 pos) {
+    return glm::vec2{std::floor(pos.x/Chunk::TILE_SIZE),
+                    std::floor(pos.y/Chunk::TILE_SIZE)};
+}
+void Chunk::changeTest(glm::vec2 pos) {
+    auto newPos = toTiles(glm::vec2{pos.x-this->x,pos.y-this->y});
+    tiles_[static_cast<int>(newPos.x)][static_cast<int>(newPos.y)] = UNKNOWN;
+}
+
 
 

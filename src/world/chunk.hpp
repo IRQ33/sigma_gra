@@ -16,7 +16,7 @@
 struct Camera;
 
 enum TILES {
-    GRASS1,GRASS2,SAND1,SAND2,WATER1,WATER2
+    GRASS1,GRASS2,SAND1,SAND2,WATER1,WATER2,UNKNOWN
 };
 
 
@@ -63,6 +63,9 @@ public:
     void render_objects(SDL_Renderer *renderer, Camera &camera) const;
 
     [[nodiscard]] bool hasSameCords(const Chunk& chunk) const;
+    [[nodiscard]] TILES getTile(glm::vec2 pos) const;
+    [[nodiscard]] static glm::vec2 toTiles(glm::vec2 pos);
+    void changeTest(glm::vec2 pos);
 private:
     void generate();
      TILES generateTile(float dx, float dy);

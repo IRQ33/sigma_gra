@@ -5,23 +5,14 @@
 #include "world.hpp"
 #include "../game.hpp"
 #include <cmath>
-
+#include <print>
 #include "glm/common.hpp"
+
 
 glm::vec2 toChunk(glm::vec2 vec);
 bool contains(std::vector<Chunk>& chunks_, float dx, float dy);
-
-// void World::generate() {
-//     float baseX = (int)std::round(y)%Chunk::CHUNK_SIZE;
-//     float baseY = (int)std::round(x)%Chunk::CHUNK_SIZE;
-//     for (int i=-RENDER_DISTANCE;i<RENDER_DISTANCE;i++) {
-//         for (int j=-RENDER_DISTANCE;j<RENDER_DISTANCE;j++) {
-//             chunks.emplace_back(
-//                 (this->x-baseX)+(i-RENDER_DISTANCE/2)*Chunk::CHUNK_SIZE,
-//                 (this->y-baseY)+(j-RENDER_DISTANCE/2)*Chunk::CHUNK_SIZE);
-//         }
-//     }
-// }
+Chunk* getChunk(glm::vec2 pos, World* world);
+const Chunk* getChunk(glm::vec2 pos, const World* world);
 
 void World::generateMore(glm::vec2 pos) {
     glm::ivec2 newC = toChunk(pos);
@@ -68,4 +59,58 @@ bool contains(std::vector<Chunk>& chunks_, float dx, float dy) {
         if (chunk_c.x==dx && chunk_c.y==dy) return true;
     }
     return false;
+}
+
+game_object *World::get_closest(glm::vec2 pos, float radius) const {
+    auto chunk = getChunk(pos,this);
+
+    for (const auto &obj : chunk->objects) {
+        if (std::abs(obj->pos.x-pos.x)<=radius && std::abs(obj->pos.y-pos.y)<=radius ) {
+            return obj.get();
+        }
+    }
+    return nullptr;
+}
+
+
+bool World::canGo(glm::vec2 pos, glm::vec2 size) {
+    const glm::vec2 points[] = {
+        {pos.x, pos.y},
+        {pos.x + size.x-1, pos.y},
+        {pos.x, pos.y +size.y-1},
+        {pos.x + size.x-1, pos.y + size.y-1},
+    };
+
+    for (const auto& p : points) {
+        auto chunk = getChunk(p, this);
+        if (chunk == nullptr) continue;
+        if (cannotGo.contains(chunk->getTile(p))) {
+                return false;
+        }
+    }
+    return true;
+}
+
+Chunk* getChunk(glm::vec2 pos, World* world) {
+    const auto posVec = toChunk(pos)* static_cast<float>(Chunk::CHUNK_SIZE); ;
+
+    for (auto& chunk : world->chunks) {
+        if (chunk.x == posVec.x && chunk.y == posVec.y) {
+            return &chunk;
+        }
+    }
+
+    return nullptr;
+}
+
+const Chunk* getChunk(glm::vec2 pos, const World* world) {
+    const auto posVec = toChunk(pos)* static_cast<float>(Chunk::CHUNK_SIZE); ;
+
+    for (const auto& chunk : world->chunks) {
+        if (chunk.x == posVec.x && chunk.y == posVec.y) {
+            return &chunk;
+        }
+    }
+
+    return nullptr;
 }

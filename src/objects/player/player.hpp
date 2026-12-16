@@ -8,6 +8,7 @@
 #include "glm/vec2.hpp"
 
 struct Camera;
+class World;
 
 class Player : public game_object{
 public:
@@ -15,17 +16,22 @@ public:
     int health = 100;
     int hitAttack = 10;
     bool* test;
-    Player(glm::vec2 pos_, bool* test) : game_object(pos_) {
+    game_object* target;
+    World* world;
+    Player(glm::vec2 pos_, bool* test) : game_object(pos_){
         this->pos = pos_;
         this->test = test;
+        this->height = 32;
+        this->width = 32;
         init();
     }
 
     static constexpr int MAX_SPEED = 1000;
     static constexpr int TEST_SPEED=500;
     static constexpr int SPEED=100;
+    static constexpr int RANGE=20;
 
-    void update(float delta, Camera& camera);
+    void update(float delta, Camera& camera, World& world);
 
     void render(SDL_Renderer *renderer, const Camera &camera) const override;
     void getInput();

@@ -23,7 +23,7 @@ void Player::getInput() {
         velocity = glm::normalize(velocity);
 }
 
-void Player::update(float delta, Camera& camera) {
+void Player::update(float delta, Camera& camera, World& world) {
     getInput();
     float moveX;
     float moveY;
@@ -34,8 +34,15 @@ void Player::update(float delta, Camera& camera) {
         moveX = velocity.x*TEST_SPEED*delta;
         moveY = velocity.y*TEST_SPEED*delta;
     }
-    pos.x+=moveX;
-    pos.y+=moveY;
+    float valueX =  pos.x+moveX;
+    float valueY = pos.y+moveY;
+
+    if (world.canGo({valueX,pos.y},{width,height})) {
+        pos.x=valueX;
+    }
+    if (world.canGo({pos.x,valueY},{width,height})) {
+        pos.y = valueY;
+    }
 
     if (moveY<0) {
         this->animationKey=1;

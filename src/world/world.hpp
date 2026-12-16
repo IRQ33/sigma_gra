@@ -8,16 +8,20 @@
 #include "chunk.hpp"
 #include "glm/vec2.hpp"
 #include <print>
+#include <unordered_set>
 
 #include "../objects/player/player.hpp"
 
 struct Camera;
 
+static std::unordered_set<TILES> cannotGo = {
+    TILES::WATER1, TILES::WATER2, TILES::UNKNOWN
+};
+
 class World {
     float x,y;
     glm::vec2 lastPos{1e9f, 1e9f};
 
-    void generate();
 public:
     std::vector<Chunk> chunks{};
 
@@ -26,8 +30,11 @@ public:
         std::println("init");
     }
     void update(float delta, SDL_Renderer *renderer, Camera &camera) const;
-    void draw(SDL_Renderer* r);
     void generateMore(glm::vec2 pos);
+
+
+    [[nodiscard]] game_object* get_closest(glm::vec2 pos, float radius) const;
+    [[nodiscard]] bool canGo(glm::vec2 pos, glm::vec2 size);
 
     static constexpr int RENDER_DISTANCE=2;
 };
