@@ -8,9 +8,14 @@
 #include "Texture_atlas.hpp"
 #include "world/chunk.hpp"
 #include <print>
+#include <RmlUi/Core.h>
+
+#include "rml/backends/RmlUi_Platform_SDL.h"
+#include "rml/backends/RmlUi_Backend_SDL_SDLrenderer.cpp"
+#include "RmlUi/Core/Core.h"
+#include "RmlUi/Debugger/Debugger.h"
 
 void game::run() {
-
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR,"Error with initing: %s",SDL_GetError());
     }
@@ -32,12 +37,14 @@ void game::run() {
         SDL_Quit();
         return;
     }
+
     Texture_atlas::atlas().load("assets/spritebatch.png",renderer_);
     this->texture_ = loadTexture("assets/file.png",renderer_);
     world_ = {200,200};
     running = true;
     lastTime = SDL_GetTicksNS();
 
+    initUi();
     while (running) {
         Uint64 currentTime = SDL_GetTicksNS();
         float delta = static_cast<float>(currentTime-lastTime)/SDL_NS_PER_SECOND;
@@ -49,10 +56,34 @@ void game::run() {
         update(delta);
         draw(delta);
     }
+    Rml::Shutdown();
+    render_interface.reset();
     SDL_DestroyWindow(window_);
     SDL_DestroyRenderer(renderer_);
     SDL_Quit();
 }
+
+void game::initUi() {
+
+    system_interface.SetWindow(window_);
+    render_interface = std::make_unique<RenderInterface_SDL>(renderer_);
+
+    Rml::SetSystemInterface(&system_interface);
+    Rml::SetRenderInterface(render_interface.get());
+    Rml::Initialise();
+
+    int w = 0, h = 0;
+    SDL_GetWindowSize(window_, &w, &h);
+    rml_context_ = Rml::CreateContext("main", Rml::Vector2i(w, h));
+    rml_context_->SetDensityIndependentPixelRatio(SDL_GetWindowDisplayScale(window_));
+
+    Rml::Debugger::Initialise(rml_context_);
+    Rml::LoadFontFace("assets/ui/Poppins.ttf",true);
+
+    menu_doc_ = rml_context_->LoadDocument("assets/ui/test.rml");
+    if (menu_doc_) menu_doc_->Show();
+}
+
 
 void game::update(float delta) {
     while (SDL_PollEvent(&event_)) {
@@ -68,8 +99,10 @@ void game::update(float delta) {
 }
 
 void game::draw(float delta) {
+    rml_context_->Update();
     SDL_SetRenderDrawColor(renderer_,100,50,30,SDL_ALPHA_OPAQUE_FLOAT);
     SDL_RenderClear(renderer_);
+
 
     world_.value().update(delta,renderer_,camera_);
     player_.render(renderer_,camera_);
@@ -78,6 +111,9 @@ void game::draw(float delta) {
         SDL_RenderDebugTextFormat(renderer_, 24.0f, 24.0f, "Chunks: %llu",(unsigned long long) world_.value().chunks.size());
         SDL_RenderDebugTextFormat(renderer_, 24.0f, 48.0f, "Velocity: %llu : %llu",(unsigned long long) player_.velocity.x, (unsigned long long) player_.velocity.y);
     }
+    render_interface->BeginFrame();
+    rml_context_->Render();
+    render_interface->EndFrame();
     SDL_RenderPresent(renderer_);
 
 }

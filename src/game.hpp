@@ -7,10 +7,17 @@
 #include <optional>
 #include <string>
 #include <SDL3/SDL.h>
+
+#include "RmlUi_Platform_SDL.h"
+#include "RmlUi_Renderer_SDL.h"
 #include "objects/game_object.hpp"
 #include "objects/tree.hpp"
 #include "objects/player/player.hpp"
 #include "world/world.hpp"
+
+namespace Rml {
+    class ElementDocument;
+}
 
 struct Camera {
     glm::vec2 pos;
@@ -27,6 +34,7 @@ struct Camera {
 
 class game {
     bool debug = true;
+    bool menu = false;
     Uint64 lastTime;
     constexpr static std::string NAME = "GAME";
     constexpr static int WIDTH = 1920;
@@ -41,6 +49,12 @@ class game {
     std::optional<World> world_;
     Camera camera_{glm::vec2{0,0},glm::vec2{WIDTH,HEIGHT}};
     Player player_ {{0,0},&debug};
+    SystemInterface_SDL system_interface;
+    std::unique_ptr<RenderInterface_SDL> render_interface;
+    Rml::Context*                        rml_context_ = nullptr;
+    Rml::ElementDocument*                menu_doc_    = nullptr;
+
+    void initUi();
 public:
 
     void run();

@@ -4,7 +4,9 @@
 
 #pragma once
 #include "game_object.hpp"
-class tree : public game_object {
+#include "IHittable.hpp"
+
+class tree : public game_object, public IHittable{
 public:
     static constexpr int HEIGHT = 64;
     tree(glm::vec2 pos_) : game_object(pos_) {
@@ -17,6 +19,7 @@ public:
 
     void render(SDL_Renderer *renderer, const Camera &camera) const override;
     void draw(SDL_Renderer* renderer, const Camera &camera) const;
+    void hit() override;
 };
 
 

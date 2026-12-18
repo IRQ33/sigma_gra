@@ -4,20 +4,27 @@
 
 #pragma once
 
+#include <math.h>
+
 #include "../game_object.hpp"
 #include "glm/vec2.hpp"
 
 struct Camera;
 class World;
 
+
+
 class Player : public game_object{
 public:
-    glm::vec2 velocity;
+    glm::vec2 velocity{};
     int health = 100;
     int hitAttack = 10;
     bool* test;
-    game_object* target;
-    World* world;
+    game_object* target{};
+    World* world{};
+    bool wantAttack;
+    glm::vec2 direction;
+    uint64_t lastTimeAttack;
     Player(glm::vec2 pos_, bool* test) : game_object(pos_){
         this->pos = pos_;
         this->test = test;
@@ -26,14 +33,16 @@ public:
         init();
     }
 
-    static constexpr int MAX_SPEED = 1000;
     static constexpr int TEST_SPEED=500;
     static constexpr int SPEED=100;
-    static constexpr int RANGE=20;
+    static constexpr int RANGE=100;
+    static constexpr int ATTACK_TIME=500;
+    static constexpr float angle = 45.f *(M_PI/180.0f);
 
     void update(float delta, Camera& camera, World& world);
 
     void render(SDL_Renderer *renderer, const Camera &camera) const override;
     void getInput();
     void init();
+    void attack(World& world);
 };

@@ -60,7 +60,7 @@ public:
     constexpr static int CHUNK_SIZE=SIZE*TILE_SIZE;
 
     void render(SDL_Renderer *renderer, Camera &camera) const;
-    void render_objects(SDL_Renderer *renderer, Camera &camera) const;
+    void render_objects(SDL_Renderer *renderer, Camera &camera);
 
     [[nodiscard]] bool hasSameCords(const Chunk& chunk) const;
     [[nodiscard]] TILES getTile(glm::vec2 pos) const;

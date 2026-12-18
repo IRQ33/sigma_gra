@@ -19,7 +19,9 @@ void tree::draw(SDL_Renderer* renderer, const Camera &camera) const {
     const auto srcSet2 = Texture_atlas::atlas().getRect(TEXTURES::TREE_PART2);
     SDL_RenderTexture(renderer,Texture_atlas::atlas().getTexture(),&srcSet1,&f_rect1);
     SDL_RenderTexture(renderer,Texture_atlas::atlas().getTexture(),&srcSet2,&f_rect2);
-
-
 }
+void tree::hit() {
+    this->health-=5;
+}
+
 

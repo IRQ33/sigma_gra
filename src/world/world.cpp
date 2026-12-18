@@ -11,7 +11,6 @@
 
 glm::vec2 toChunk(glm::vec2 vec);
 bool contains(std::vector<Chunk>& chunks_, float dx, float dy);
-Chunk* getChunk(glm::vec2 pos, World* world);
 const Chunk* getChunk(glm::vec2 pos, const World* world);
 
 void World::generateMore(glm::vec2 pos) {
@@ -40,11 +39,11 @@ void World::generateMore(glm::vec2 pos) {
     lastPos = pos;
 }
 
-void World::update(float delta, SDL_Renderer *renderer, Camera &camera) const {
+void World::update(float delta, SDL_Renderer *renderer, Camera &camera)  {
     for (const Chunk& c : chunks) {
         c.render(renderer,camera);
     }
-    for (const Chunk& c :chunks) {
+    for (auto& c :chunks) {
         c.render_objects(renderer,camera);
     }
 }
@@ -76,13 +75,13 @@ game_object *World::get_closest(glm::vec2 pos, float radius) const {
 bool World::canGo(glm::vec2 pos, glm::vec2 size) {
     const glm::vec2 points[] = {
         {pos.x, pos.y},
-        {pos.x + size.x-1, pos.y},
-        {pos.x, pos.y +size.y-1},
-        {pos.x + size.x-1, pos.y + size.y-1},
+        {pos.x + size.x-10, pos.y},
+        {pos.x, pos.y +size.y-10},
+        {pos.x + size.x-10, pos.y + size.y-10},
     };
 
     for (const auto& p : points) {
-        auto chunk = getChunk(p, this);
+        auto chunk = getChunkPos(p);
         if (chunk == nullptr) continue;
         if (cannotGo.contains(chunk->getTile(p))) {
                 return false;
@@ -91,10 +90,10 @@ bool World::canGo(glm::vec2 pos, glm::vec2 size) {
     return true;
 }
 
-Chunk* getChunk(glm::vec2 pos, World* world) {
+Chunk* World::getChunkPos(glm::vec2 pos) {
     const auto posVec = toChunk(pos)* static_cast<float>(Chunk::CHUNK_SIZE); ;
 
-    for (auto& chunk : world->chunks) {
+    for (auto& chunk : this->chunks) {
         if (chunk.x == posVec.x && chunk.y == posVec.y) {
             return &chunk;
         }
@@ -102,6 +101,8 @@ Chunk* getChunk(glm::vec2 pos, World* world) {
 
     return nullptr;
 }
+
+
 
 const Chunk* getChunk(glm::vec2 pos, const World* world) {
     const auto posVec = toChunk(pos)* static_cast<float>(Chunk::CHUNK_SIZE); ;

@@ -8,6 +8,8 @@
 #include "../Texture_atlas.hpp"
 #include "../utils/PerlinNoise.hpp"
 #include <random>
+#include <vector>
+
 
 
 SDL_FRect& getTexture(TILES tiles) {
@@ -53,10 +55,15 @@ void Chunk::render(SDL_Renderer *renderer, Camera& camera) const {
         }
     }
 }
-void Chunk::render_objects(SDL_Renderer *renderer, Camera &camera) const {
+void Chunk::render_objects(SDL_Renderer *renderer, Camera &camera)  {
+    std::erase_if(objects,[](const auto& obj) {
+        return !obj || obj->health<=0;
+    });
+
     for (const auto& obj : objects) {
         obj->render(renderer,camera);
     }
+
 }
 
 

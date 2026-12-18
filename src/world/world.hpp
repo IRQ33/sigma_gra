@@ -29,8 +29,9 @@ public:
         generateMore({dx,dy});
         std::println("init");
     }
-    void update(float delta, SDL_Renderer *renderer, Camera &camera) const;
+    void update(float delta, SDL_Renderer *renderer, Camera &camera);
     void generateMore(glm::vec2 pos);
+    Chunk* getChunkPos(glm::vec2 pos);
 
 
     [[nodiscard]] game_object* get_closest(glm::vec2 pos, float radius) const;
