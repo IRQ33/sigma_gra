@@ -7,6 +7,7 @@
 #include "../game.hpp"
 #include "../Texture_atlas.hpp"
 #include "../utils/PerlinNoise.hpp"
+#include "../objects/tree.hpp"
 #include <random>
 #include <vector>
 

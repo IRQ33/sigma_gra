@@ -112,6 +112,10 @@
             src/objects/tree.hpp
             src/objects/IHittable.hpp
             src/utils/math_utils.hpp
+            src/items/item.hpp
+            src/items/item.cpp
+            src/items/ItemDictionary.cpp
+
             src/rml/backends/RmlUi_Platform_SDL.cpp
             src/rml/backends/RmlUi_Platform_SDL.h
             src/rml/backends/RmlUi_Renderer_SDL.cpp

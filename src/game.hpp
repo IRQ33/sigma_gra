@@ -11,7 +11,6 @@
 #include "RmlUi_Platform_SDL.h"
 #include "RmlUi_Renderer_SDL.h"
 #include "objects/game_object.hpp"
-#include "objects/tree.hpp"
 #include "objects/player/player.hpp"
 #include "world/world.hpp"
 

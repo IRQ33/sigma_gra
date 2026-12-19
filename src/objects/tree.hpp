@@ -20,6 +20,7 @@ public:
     void render(SDL_Renderer *renderer, const Camera &camera) const override;
     void draw(SDL_Renderer* renderer, const Camera &camera) const;
     void hit() override;
+    std::vector<ItemStack> getDrop() override;
 };
 
 

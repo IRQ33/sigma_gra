@@ -6,6 +6,7 @@
 #include "../../game.hpp"
 #include "glm/detail/func_geometric.inl"
 #include "../../utils/math_utils.hpp"
+#include "../IHittable.hpp"
 
 
 void Player::render(SDL_Renderer *renderer, const Camera &camera) const{
@@ -56,9 +57,11 @@ void Player::update(float delta, Camera& camera, World& world) {
 
     if (world.canGo({valueX,pos.y},{width,height})) {
         pos.x=valueX;
+        moved = true;
     }
     if (world.canGo({pos.x,valueY},{width,height})) {
         pos.y = valueY;
+        moved = true;
     }
 
      if (direction.x>0) {
@@ -72,45 +75,97 @@ void Player::update(float delta, Camera& camera, World& world) {
 
     camera.pos = pos + glm::vec2(width, height) / 2.0f - camera.size / 2.0f;
     if (wantAttack) {
-        attack(world);
+        attack();
         wantAttack = false;
+    }
+    if (moved) {
+        lookFor(world);
+        moved = false;
+    }
+
+    if (checked!=nullptr) {
+        if (std::abs(getDistant(this->pos,checked->pos))>RANGE) {
+            checked->checked= false;
+            checked = nullptr;
+        }
     }
 }
 
-//TODO: doesnt work
-void Player::attack(World &world) {
+void Player::attack() {
     auto time = SDL_GetTicksNS();
     if ((time-lastTimeAttack)/SDL_NS_PER_MS<ATTACK_TIME) {
         return;
     }
+    if (checked!=nullptr) {
+
+        dynamic_cast<IHittable*>(checked)->hit();
+        lastTimeAttack = time;
+    }
+}
+
+void Player::lookFor(World &world) {
     auto chunk = world.getChunkPos(this->pos);
     if (chunk==nullptr) {
         return;
     }
-    IHittable* closest = nullptr;
+    game_object* closest = nullptr;
     float closestDistance = RANGE;
 
     for (const auto &obj : chunk->objects) {
-
         auto distant = normalize(toObject(this->pos,obj->pos));
         float dot = direction.x*distant.x+direction.y*distant.y;
         if (dot>=std::cos(angle)) {
-            float distance = getDistant(this->pos,obj->pos);
+            float distance = std::abs(getDistant(this->pos,obj->pos));
             if (distance<=closestDistance) {
-                if (auto* hittable = dynamic_cast<IHittable*>(obj.get())) {
+                if (dynamic_cast<IHittable*>(obj.get())) {
                     closestDistance = distance;
-                    closest = hittable;
+                    closest = obj.get();
                 }
             }
         }
     }
     if (closest!=nullptr) {
-        closest->hit();
-        lastTimeAttack = time;
+        if (checked!=nullptr) {
+            checked->checked=false;
+        }
+        closest->checked = true;
+        checked = closest;
     }
+}
+
+void Player::addItem(ItemStack &item_stack) {
+    int amount = item_stack.amount;
+    for (ItemStack& itemS : inventory) {
+        if (itemS.item_==item_stack.item_) {
+            int space = itemS.item_->stacking-itemS.amount;
+            int add=std::min(space,amount);
+            amount-=add;
+            itemS.amount+=add;
+        }
+    }
+    while (amount>=0) {
+        int pos =  freePosInventory();
+        int add = std::min(amount,item_stack.item_->stacking);
+        if (pos!=-1) {
+            inventory[pos] = ItemStack{item_stack.item_,add};
+            amount-=add;
+        }else {
+            //TODO:drop it somewhow later
+            break;
+        }
+    }
+
 
 }
 
+int Player::freePosInventory() const {
+    for (int i=0;i<sizeof(inventory)/sizeof(ItemStack);i++) {
+        if (inventory[i].item_==nullptr) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 void Player::init() {
     this->textures.push_back(TEXTURES::TEXTURE::PLAYER_L);
@@ -120,4 +175,11 @@ void Player::init() {
 }
 
 
+std::vector<ItemStack> Player::getDrop() {
+    std::vector<ItemStack> eq;
+    for (ItemStack& itemS : inventory) {
+        eq.push_back(itemS);
+    }
+    return eq;
+}
 

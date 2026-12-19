@@ -4,6 +4,7 @@
 
 #include "tree.hpp"
 #include "../game.hpp"
+#include "../items/ItemDictionary.cpp"
 
 void tree::render(SDL_Renderer *renderer, const Camera &camera) const {
     draw(renderer,camera);
@@ -19,9 +20,31 @@ void tree::draw(SDL_Renderer* renderer, const Camera &camera) const {
     const auto srcSet2 = Texture_atlas::atlas().getRect(TEXTURES::TREE_PART2);
     SDL_RenderTexture(renderer,Texture_atlas::atlas().getTexture(),&srcSet1,&f_rect1);
     SDL_RenderTexture(renderer,Texture_atlas::atlas().getTexture(),&srcSet2,&f_rect2);
+
+    if (checked) {
+        SDL_FRect outline = {this->pos.x - pos_camera.x,
+            this->pos.y - pos_camera.y, this->width, this->height};
+
+        Uint8 r, g, b, a;
+        SDL_GetRenderDrawColor(renderer, &r, &g, &b, &a);
+
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderRect(renderer, &outline);
+
+        SDL_FRect inner = {outline.x + 1, outline.y + 1, outline.w - 2, outline.h - 2};
+        SDL_RenderRect(renderer, &inner);
+
+        SDL_SetRenderDrawColor(renderer, r, g, b, a);
+    }
 }
 void tree::hit() {
     this->health-=5;
+}
+
+std::vector<ItemStack> tree::getDrop() {
+    std::vector<ItemStack> stacks;
+    stacks.emplace_back(ItemDictionary::item_dictionary().getItem("Wood"),getRandomCount(1,3));
+    return stacks;
 }
 
 

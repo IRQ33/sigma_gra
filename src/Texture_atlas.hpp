@@ -14,7 +14,8 @@ namespace TEXTURES {
         PLAYER_B, PLAYER_L,PLAYER_R,
         GRASS1,GRASS2, WATER1, WATER2, SAND1,SAND2,NOTHING,
         TREE_PART1,TREE_PART2,
-        CHEST
+        CHEST,
+        WOOD
     };
 }
 
@@ -42,6 +43,8 @@ class Texture_atlas {
         {TEXTURES::TEXTURE::TREE_PART1, {0,2}},
         {TEXTURES::TEXTURE::TREE_PART2, {1,2}},
         {TEXTURES::TEXTURE::CHEST, {0,3}},
+        {TEXTURES::TEXTURE::WOOD, {0,4}},
+
     };
 public:
     std::map<TEXTURES::TEXTURE,SDL_FRect> textures_;

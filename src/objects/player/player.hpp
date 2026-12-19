@@ -25,6 +25,7 @@ public:
     bool wantAttack;
     glm::vec2 direction;
     uint64_t lastTimeAttack;
+    bool moved = false;
     Player(glm::vec2 pos_, bool* test) : game_object(pos_){
         this->pos = pos_;
         this->test = test;
@@ -38,11 +39,18 @@ public:
     static constexpr int RANGE=100;
     static constexpr int ATTACK_TIME=500;
     static constexpr float angle = 45.f *(M_PI/180.0f);
+    game_object* checked = nullptr;
+    ItemStack inventory[16];
+
 
     void update(float delta, Camera& camera, World& world);
 
     void render(SDL_Renderer *renderer, const Camera &camera) const override;
     void getInput();
     void init();
-    void attack(World& world);
+    void attack();
+    void addItem(ItemStack& item_stack);
+    int freePosInventory() const;
+    void lookFor(World& world);
+    std::vector<ItemStack> getDrop() override;
 };
