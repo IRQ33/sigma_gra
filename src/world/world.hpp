@@ -29,7 +29,7 @@ public:
         generateMore({dx,dy});
         std::println("init");
     }
-    void update(float delta, SDL_Renderer *renderer, Camera &camera);
+    void update(float delta, SDL_Renderer *renderer, Camera &camera, Player& player);
     void generateMore(glm::vec2 pos);
     Chunk* getChunkPos(glm::vec2 pos);
 

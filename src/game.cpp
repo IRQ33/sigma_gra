@@ -104,7 +104,7 @@ void game::draw(float delta) {
     SDL_RenderClear(renderer_);
 
 
-    world_.value().update(delta,renderer_,camera_);
+    world_.value().update(delta,renderer_,camera_,player_);
     player_.render(renderer_,camera_);
     SDL_SetRenderDrawColor(renderer_, 255, 255, 255, 255);
     if (debug) {

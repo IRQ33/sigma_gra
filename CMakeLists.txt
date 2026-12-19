@@ -21,6 +21,8 @@
     set(SDL_TESTS        OFF CACHE BOOL "" FORCE)
     set(SDL_EXAMPLES     OFF CACHE BOOL "" FORCE)
 
+    option(ENABLE_SANITIZERS "Enable ASan + UBSan" OFF)
+
     # --- SDL3_image ---
 #    set(SDLIMAGE_VENDORED ON  CACHE BOOL "" FORCE)  # wbudowane libpng/libjpeg itd.
 #    set(SDLIMAGE_INSTALL  OFF CACHE BOOL "" FORCE)
@@ -92,6 +94,7 @@
 
     set(ASSETS_DIR ${CMAKE_SOURCE_DIR}/assets)
     file(GLOB_RECURSE ASSET_FILES ${ASSETS_DIR}/*)
+
 
     add_executable(game
             src/main.cpp

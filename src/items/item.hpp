@@ -37,6 +37,6 @@ public:
 };
 
 struct ItemStack {
-    item* item_;
+    item* item_{nullptr};
     int amount{0};
 };

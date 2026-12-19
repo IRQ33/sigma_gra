@@ -20,7 +20,7 @@ enum TILES {
 };
 
 
-
+class Player;
 
 class Chunk {
     std::optional<siv::PerlinNoise> noise;
@@ -60,8 +60,7 @@ public:
     constexpr static int CHUNK_SIZE=SIZE*TILE_SIZE;
 
     void render(SDL_Renderer *renderer, Camera &camera) const;
-    void render_objects(SDL_Renderer *renderer, Camera &camera);
-
+    void render_objects(SDL_Renderer *renderer, Camera &camera, Player& player);
     [[nodiscard]] bool hasSameCords(const Chunk& chunk) const;
     [[nodiscard]] TILES getTile(glm::vec2 pos) const;
     [[nodiscard]] static glm::vec2 toTiles(glm::vec2 pos);

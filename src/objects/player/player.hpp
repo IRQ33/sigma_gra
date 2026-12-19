@@ -8,11 +8,10 @@
 
 #include "../game_object.hpp"
 #include "glm/vec2.hpp"
+#include "../../items/ItemDictionary.cpp"
 
 struct Camera;
 class World;
-
-
 
 class Player : public game_object{
 public:
@@ -32,6 +31,7 @@ public:
         this->height = 32;
         this->width = 32;
         init();
+        inventory[0] = ItemStack{ItemDictionary::item_dictionary().getItem("Wood"),99};
     }
 
     static constexpr int TEST_SPEED=500;
@@ -50,7 +50,9 @@ public:
     void init();
     void attack();
     void addItem(ItemStack& item_stack);
+    void addItem(std::vector<ItemStack> item_stacks);
     int freePosInventory() const;
+    int freePosInventory(item* item) const;
     void lookFor(World& world);
     std::vector<ItemStack> getDrop() override;
 };

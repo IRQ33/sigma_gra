@@ -15,12 +15,12 @@ class ItemDictionary {
     }
 
     ItemDictionary() {
-        registerItem(item{"Wood",TEXTURES::WOOD}.setDamage(10));
+        registerItem(item{"Wood",TEXTURES::WOOD}.setDamage(10).setStacking(100));
     };
 
 public:
     std::map<int,item> items{};
-    static ItemDictionary item_dictionary() {
+    static ItemDictionary& item_dictionary() {
         static ItemDictionary inst;
         return inst;
     }
@@ -31,6 +31,13 @@ public:
             }
         }
         return nullptr;
+    }
+    int getId(item* item) {
+        for (auto& [i,item_]:items) {
+            if (item->name==item_.name) {
+                return i;
+            }
+        }
     }
 
 };

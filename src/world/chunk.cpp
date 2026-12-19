@@ -56,9 +56,13 @@ void Chunk::render(SDL_Renderer *renderer, Camera& camera) const {
         }
     }
 }
-void Chunk::render_objects(SDL_Renderer *renderer, Camera &camera)  {
-    std::erase_if(objects,[](const auto& obj) {
-        return !obj || obj->health<=0;
+void Chunk::render_objects(SDL_Renderer *renderer, Camera &camera, Player& player)  {
+    std::erase_if(objects,[&player](const auto& obj) {
+        if (!obj || obj->health<=0) {
+            player.addItem(obj->getDrop());
+            return true;
+        }
+        return false;
     });
 
     for (const auto& obj : objects) {

@@ -39,12 +39,12 @@ void World::generateMore(glm::vec2 pos) {
     lastPos = pos;
 }
 
-void World::update(float delta, SDL_Renderer *renderer, Camera &camera)  {
+void World::update(float delta, SDL_Renderer *renderer, Camera &camera, Player& player)  {
     for (const Chunk& c : chunks) {
         c.render(renderer,camera);
     }
     for (auto& c :chunks) {
-        c.render_objects(renderer,camera);
+        c.render_objects(renderer,camera,player);
     }
 }
 

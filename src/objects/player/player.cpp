@@ -133,23 +133,36 @@ void Player::lookFor(World &world) {
     }
 }
 
+void Player::addItem(std::vector<ItemStack> item_stacks) {
+    for (ItemStack& s : item_stacks) {
+        addItem(s);
+    }
+}
+
 void Player::addItem(ItemStack &item_stack) {
+    std::println("Your inventory!");
+    for (ItemStack& s : inventory) {
+        std::println("You have {} wood ",s.amount);
+    }
+    std::println("End inventory");
     int amount = item_stack.amount;
     for (ItemStack& itemS : inventory) {
-        if (itemS.item_==item_stack.item_) {
+        if (itemS.item_!=nullptr && itemS.item_->name==item_stack.item_->name) {
             int space = itemS.item_->stacking-itemS.amount;
             int add=std::min(space,amount);
             amount-=add;
             itemS.amount+=add;
         }
     }
-    while (amount>=0) {
-        int pos =  freePosInventory();
+    while (amount>0) {
+        int pos =  freePosInventory(item_stack.item_);
         int add = std::min(amount,item_stack.item_->stacking);
         if (pos!=-1) {
-            inventory[pos] = ItemStack{item_stack.item_,add};
+            auto item = inventory[pos];
+            inventory[pos] = ItemStack{.item_ = item_stack.item_,.amount = add+item.amount};
             amount-=add;
         }else {
+            std::println("No place for out items!");
             //TODO:drop it somewhow later
             break;
         }
@@ -161,6 +174,18 @@ void Player::addItem(ItemStack &item_stack) {
 int Player::freePosInventory() const {
     for (int i=0;i<sizeof(inventory)/sizeof(ItemStack);i++) {
         if (inventory[i].item_==nullptr) {
+            return i;
+        }
+    }
+    return -1;
+}
+int Player::freePosInventory(item* item) const {
+    for (int i=0;i<sizeof(inventory)/sizeof(ItemStack);i++) {
+        if (inventory[i].item_==nullptr) {
+            return i;
+        }
+        if (inventory[i].item_->name==item->name &&
+            inventory[i].amount<inventory[i].item_->stacking) {
             return i;
         }
     }

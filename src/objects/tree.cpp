@@ -43,7 +43,9 @@ void tree::hit() {
 
 std::vector<ItemStack> tree::getDrop() {
     std::vector<ItemStack> stacks;
-    stacks.emplace_back(ItemDictionary::item_dictionary().getItem("Wood"),getRandomCount(1,3));
+    int amount = getRandomCount(1,3);
+    stacks.emplace_back(ItemDictionary::item_dictionary().getItem("Wood"),amount);
+    std::println("We have {} wood!",amount);
     return stacks;
 }
 
