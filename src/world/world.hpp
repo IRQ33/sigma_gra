@@ -36,6 +36,7 @@ public:
 
     [[nodiscard]] game_object* get_closest(glm::vec2 pos, float radius) const;
     [[nodiscard]] bool canGo(glm::vec2 pos, glm::vec2 size);
+    void moveEntity(const std::unique_ptr<game_object> &obj, Chunk& currentChunk, Chunk& nextChunk);
 
     static constexpr int RENDER_DISTANCE=2;
 };

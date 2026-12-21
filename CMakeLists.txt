@@ -23,15 +23,6 @@
 
     option(ENABLE_SANITIZERS "Enable ASan + UBSan" OFF)
 
-    # --- SDL3_image ---
-#    set(SDLIMAGE_VENDORED ON  CACHE BOOL "" FORCE)  # wbudowane libpng/libjpeg itd.
-#    set(SDLIMAGE_INSTALL  OFF CACHE BOOL "" FORCE)
-#    set(SDLIMAGE_SAMPLES  OFF CACHE BOOL "" FORCE)
-#    set(SDLIMAGE_TESTS    OFF CACHE BOOL "" FORCE)
-#    set(SDLIMAGE_AVIF     OFF CACHE BOOL "" FORCE)
-#    set(SDLIMAGE_JXL      OFF CACHE BOOL "" FORCE)
-#    set(SDLIMAGE_TIF      OFF CACHE BOOL "" FORCE)
-#    set(SDLIMAGE_WEBP     OFF CACHE BOOL "" FORCE)
 
     FetchContent_Declare(
             SDL3
@@ -118,6 +109,8 @@
             src/items/item.hpp
             src/items/item.cpp
             src/items/ItemDictionary.cpp
+            src/objects/enemies/zombie.hpp
+            src/objects/enemies/zombie.cpp
 
             src/rml/backends/RmlUi_Platform_SDL.cpp
             src/rml/backends/RmlUi_Platform_SDL.h

@@ -83,7 +83,7 @@ bool InputEventHandler(Rml::Context* context, SDL_Window* window, SDL_Event& ev)
 Rml::Input::KeyIdentifier ConvertKey(int sdl_key);
 
 // Converts the SDL mouse button to RmlUi mouse button.
-int ConvertMouseButton(int sdl_mouse_button);
+int ConvertMouseButton(Uint8  sdl_mouse_button);
 
 // Returns the active RmlUi key modifier state.
 int GetKeyModifierState();

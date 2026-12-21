@@ -19,6 +19,7 @@ public:
     int stacking{100};
     std::string name;
     int damage{5};
+    bool eatable{false};
     item(std::string name_, TEXTURES::TEXTURE texture_): name{std::move(name_)}, texture(texture_) {
 
     }
@@ -30,6 +31,10 @@ public:
 
     item& setStacking(const int stack_) {
         this->stacking = stack_;
+        return *this;
+    }
+    item& setEatable(const bool eatable_) {
+        this->eatable = eatable_;
         return *this;
     }
 

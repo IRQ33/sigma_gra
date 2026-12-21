@@ -449,7 +449,7 @@ Rml::Input::KeyIdentifier RmlSDL::ConvertKey(int sdlkey)
 	return Rml::Input::KI_UNKNOWN;
 }
 
-int RmlSDL::ConvertMouseButton(int button)
+int RmlSDL::ConvertMouseButton(Uint8 button)
 {
 	switch (button)
 	{

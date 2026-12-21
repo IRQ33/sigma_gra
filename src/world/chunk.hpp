@@ -43,7 +43,7 @@ public:
     std::vector<std::unique_ptr<game_object>> objects;
 
     Chunk(float dx, float dy) : x{dx}, y{dy} {
-        noise.emplace(2);
+        noise.emplace(4);
         generate();
         rect = {dx,dy,SIZE,SIZE};
         std::println("Created at X: {}, Y: {}",dx,dy);

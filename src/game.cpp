@@ -55,6 +55,10 @@ void game::run() {
 
         update(delta);
         draw(delta);
+
+        if (inventory) {
+            menu = true;
+        }
     }
     Rml::Shutdown();
     render_interface.reset();
@@ -78,10 +82,16 @@ void game::initUi() {
     rml_context_->SetDensityIndependentPixelRatio(SDL_GetWindowDisplayScale(window_));
 
     Rml::Debugger::Initialise(rml_context_);
-    Rml::LoadFontFace("assets/ui/Poppins.ttf",true);
+    Rml::LoadFontFace("assets/ui/Poppins.ttf");
 
-    menu_doc_ = rml_context_->LoadDocument("assets/ui/test.rml");
+    Rml::DataModelConstructor constructor = rml_context_->CreateDataModel("gameData");
+    constructor.Bind("health", &player_.health);
+    constructor.Bind("lvl", &player_.lvl);
+    dataUi = constructor.GetModelHandle();
+    inventoryUi = rml_context_->LoadDocument("assets/ui/inventory.rml");
+    menu_doc_ = rml_context_->LoadDocument("assets/ui/ui.rml");
     if (menu_doc_) menu_doc_->Show();
+
 }
 
 
@@ -91,8 +101,28 @@ void game::update(float delta) {
         if (event_.type == SDL_EVENT_QUIT) {
             running = false;
         }
-        if (event_.type == SDL_EVENT_KEY_DOWN) {
+        if (event_.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+        {
+            const int mouse_button = RmlSDL::ConvertMouseButton(event_.button.button);
+            if (mouse_button >= 0)
+            {
+                const int key_modifier_state = RmlSDL::GetKeyModifierState();
+                rml_context_->ProcessMouseButtonDown(mouse_button, key_modifier_state);
+            }
         }
+        if (event_.type==SDL_EVENT_KEY_UP) {
+            if (event_.key.scancode==SDL_SCANCODE_F8) {
+                Rml::Debugger::SetVisible(!Rml::Debugger::IsVisible());
+                menu = !menu;
+            }
+            if (event_.key.scancode==SDL_SCANCODE_I) {
+                inventory = !inventory;
+            }
+        }
+        if (menu) {
+            RmlSDL::InputEventHandler(rml_context_, window_, event_);
+        }
+
     }
     player_.update(delta,camera_,world_.value());
     world_.value().generateMore(player_.pos);
@@ -115,5 +145,12 @@ void game::draw(float delta) {
     rml_context_->Render();
     render_interface->EndFrame();
     SDL_RenderPresent(renderer_);
+    if (inventory && !inventoryUi->IsVisible()) {
+        inventoryUi->Show();
+    }
+    if (!inventory && inventoryUi->IsVisible()) {
+        inventoryUi->Hide();
+        menu = false;
+    }
 
 }

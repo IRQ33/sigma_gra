@@ -15,7 +15,7 @@ namespace TEXTURES {
         GRASS1,GRASS2, WATER1, WATER2, SAND1,SAND2,NOTHING,
         TREE_PART1,TREE_PART2,
         CHEST,
-        WOOD
+        WOOD, FISH, CRISPS
     };
 }
 
@@ -44,6 +44,8 @@ class Texture_atlas {
         {TEXTURES::TEXTURE::TREE_PART2, {1,2}},
         {TEXTURES::TEXTURE::CHEST, {0,3}},
         {TEXTURES::TEXTURE::WOOD, {0,4}},
+        {TEXTURES::TEXTURE::FISH, {1,4}},
+        {TEXTURES::TEXTURE::CRISPS, {2,4}},
 
     };
 public:

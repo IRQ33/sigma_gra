@@ -19,13 +19,15 @@ public:
     int health = 100;
     int hitAttack = 10;
     bool* test;
+    bool* menu = nullptr;
     game_object* target{};
     World* world{};
     bool wantAttack;
     glm::vec2 direction;
     uint64_t lastTimeAttack;
     bool moved = false;
-    Player(glm::vec2 pos_, bool* test) : game_object(pos_){
+    int lvl=0;
+    Player(const glm::vec2 pos_, bool* test, bool* menu) : game_object(pos_),menu(menu){
         this->pos = pos_;
         this->test = test;
         this->height = 32;

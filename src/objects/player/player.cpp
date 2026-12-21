@@ -16,7 +16,9 @@ void Player::render(SDL_Renderer *renderer, const Camera &camera) const{
 void Player::getInput() {
     const bool* keys= SDL_GetKeyboardState(nullptr);
     velocity = {0.0f, 0.0f};
-
+    if (*menu) {
+        return;
+    }
     if (keys[SDL_SCANCODE_W]) {
         velocity.y -= 1.0f;
         this->direction = {0,-1};
@@ -64,10 +66,10 @@ void Player::update(float delta, Camera& camera, World& world) {
         moved = true;
     }
 
-     if (direction.x>0) {
-        this->animationKey = 2;
-    }else if (direction.y<0){
+    if (direction.y<0) {
         animationKey=1;
+    }else if (direction.x>0) {
+        this->animationKey = 2;
     }else {
         this->animationKey=0;
 

@@ -102,6 +102,31 @@ Chunk* World::getChunkPos(glm::vec2 pos) {
     return nullptr;
 }
 
+void World::moveEntity(const std::unique_ptr<game_object> &obj, Chunk &currentChunk, Chunk &nextChunk) {
+    for (int i =0; i<currentChunk.objects.size();i++) {
+        if (auto& ptr = currentChunk.objects.at(i); obj==ptr) {
+            nextChunk.objects.push_back(std::move(ptr));
+            currentChunk.objects.erase(currentChunk.objects.begin()+i);
+
+            const float x1 =currentChunk.x,y1=currentChunk.y;
+            const float x2 = nextChunk.x, y2 = nextChunk.y;
+            float dx = x2-x1;
+            float dy = y2-y1;
+            if (dy<0) {
+                this->y = currentChunk.y+Chunk::CHUNK_SIZE;
+            }else {
+                this->y = currentChunk.y;
+            }
+            if (dx<0) {
+                this->x = currentChunk.x+Chunk::CHUNK_SIZE;
+            }else {
+                this->x = currentChunk.x;
+            }
+
+            break;
+        }
+    }
+}
 
 
 const Chunk* getChunk(glm::vec2 pos, const World* world) {

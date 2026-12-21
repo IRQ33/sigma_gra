@@ -1,0 +1,21 @@
+<rml>
+
+    <head>
+        <style>
+                body{
+                    font-family: Poppins;
+                }
+                p{
+                    font-family: Poppins;
+                    font-weight: 900;
+                    font-size: 20px;
+                    display:block;
+                }
+            </style>
+    </head>
+    <body data-model="gameData">
+        <p>Health: {{health}}</p>
+        <br/>
+        <p>Level: {{lvl}}</p>
+    </body>
+</rml>
