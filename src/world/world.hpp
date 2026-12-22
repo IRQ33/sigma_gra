@@ -24,6 +24,7 @@ class World {
 
 public:
     std::vector<Chunk> chunks{};
+    std::vector<std::unique_ptr<game_object>> enemies;
 
     World(float dx, float dy):x{dx},y{dy} {
         generateMore({dx,dy});
@@ -32,6 +33,7 @@ public:
     void update(float delta, SDL_Renderer *renderer, Camera &camera, Player& player);
     void generateMore(glm::vec2 pos);
     Chunk* getChunkPos(glm::vec2 pos);
+    TILES getTile(glm::vec2 pos) const;
 
 
     [[nodiscard]] game_object* get_closest(glm::vec2 pos, float radius) const;

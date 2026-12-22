@@ -197,8 +197,11 @@ Rml::TextureHandle RenderInterface_SDL::LoadTexture(Rml::Vector2i& texture_dimen
 	texture_dimensions = Rml::Vector2i(surface->w, surface->h);
 	DestroySurface(surface);
 
-	if (texture)
-		SDL_SetTextureBlendMode(texture, blend_mode);
+	if (texture) {
+	    SDL_SetTextureBlendMode(texture, blend_mode);
+        SDL_SetTextureScaleMode(texture,SDL_SCALEMODE_NEAREST);
+
+	}
 
 	return (Rml::TextureHandle)texture;
 }

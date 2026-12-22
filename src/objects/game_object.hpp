@@ -11,6 +11,7 @@
 #include <random>
 
 struct Camera;
+class World;
 inline std::random_device dev;
 inline std::mt19937 rng(dev());
 
@@ -18,12 +19,25 @@ inline int getRandomCount(int min, int max) {
     std::uniform_int_distribution<std::mt19937::result_type> dist(min,max);
     return dist(rng);
 }
-class game_object {
 
+struct NodeBase {
+    glm::vec2 pos;
+    int parentIndex{0};
+    float h{};
+    float g{};
+    [[nodiscard]] float getF() const {
+        return g+h;
+    }
+};
+
+
+class game_object {
 public:
     game_object(glm::vec2 pos):pos(pos) {
 
     }
+    std::vector<NodeBase> searchWay(NodeBase startNode, NodeBase goalNode, World& world);
+
     float width{32.f};
     float height{32.f};
     virtual ~game_object() = default;
@@ -31,7 +45,7 @@ public:
     bool checked = false;
     int animationKey{};
     std::vector<TEXTURES::TEXTURE> textures;
-
+    bool dead;
     glm::vec2 pos;
 
     virtual void render(SDL_Renderer* renderer, const Camera &camera) const=0;

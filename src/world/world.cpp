@@ -6,6 +6,8 @@
 #include "../game.hpp"
 #include <cmath>
 #include <print>
+
+#include "../objects/enemies/zombie.hpp"
 #include "glm/common.hpp"
 
 
@@ -45,6 +47,13 @@ void World::update(float delta, SDL_Renderer *renderer, Camera &camera, Player& 
     }
     for (auto& c :chunks) {
         c.render_objects(renderer,camera,player);
+    }
+
+    for (auto& e : enemies) {
+        e->render(renderer,camera);
+        if (auto z = dynamic_cast<zombie*>(e.get())) {
+            z->update(player,this,delta);
+        }
     }
 }
 
@@ -102,6 +111,8 @@ Chunk* World::getChunkPos(glm::vec2 pos) {
     return nullptr;
 }
 
+
+//Deprecated and useless
 void World::moveEntity(const std::unique_ptr<game_object> &obj, Chunk &currentChunk, Chunk &nextChunk) {
     for (int i =0; i<currentChunk.objects.size();i++) {
         if (auto& ptr = currentChunk.objects.at(i); obj==ptr) {
@@ -139,4 +150,12 @@ const Chunk* getChunk(glm::vec2 pos, const World* world) {
     }
 
     return nullptr;
+}
+
+TILES World::getTile(glm::vec2 pos) const {
+    auto chunk = getChunk(pos,this);
+    if (chunk==nullptr) {
+        return TILES::UNKNOWN;
+    }
+    return chunk->getTile(pos);
 }

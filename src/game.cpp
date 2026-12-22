@@ -10,6 +10,7 @@
 #include <print>
 #include <RmlUi/Core.h>
 
+#include "objects/enemies/zombie.hpp"
 #include "rml/backends/RmlUi_Platform_SDL.h"
 #include "rml/backends/RmlUi_Backend_SDL_SDLrenderer.cpp"
 #include "RmlUi/Core/Core.h"
@@ -117,6 +118,11 @@ void game::update(float delta) {
             }
             if (event_.key.scancode==SDL_SCANCODE_I) {
                 inventory = !inventory;
+            }
+            if (event_.key.scancode==SDL_SCANCODE_K) {
+                if (!debug) return;
+                auto zmb = zombie{{player_.pos.x-200,player_.pos.y-200}};
+                world_->enemies.push_back(std::make_unique<zombie>(zmb));
             }
         }
         if (menu) {

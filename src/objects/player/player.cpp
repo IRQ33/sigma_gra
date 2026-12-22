@@ -113,7 +113,8 @@ void Player::lookFor(World &world) {
     game_object* closest = nullptr;
     float closestDistance = RANGE;
 
-    for (const auto &obj : chunk->objects) {
+
+    for (const auto &obj : std::views::concat(chunk->objects,world.enemies)) {
         auto distant = normalize(toObject(this->pos,obj->pos));
         float dot = direction.x*distant.x+direction.y*distant.y;
         if (dot>=std::cos(angle)) {

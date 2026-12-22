@@ -28,7 +28,7 @@ public:
         static ItemDictionary inst;
         return inst;
     }
-    item* getItem(std::string& name) {
+    item* getItem(std::string name) {
         for (auto &item: items | std::views::values) {
             if (item.name==name) {
                 return &item;

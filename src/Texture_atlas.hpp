@@ -13,7 +13,7 @@ namespace TEXTURES {
     enum TEXTURE {
         PLAYER_B, PLAYER_L,PLAYER_R,
         GRASS1,GRASS2, WATER1, WATER2, SAND1,SAND2,NOTHING,
-        TREE_PART1,TREE_PART2,
+        TREE_PART1,TREE_PART2, ZOMBIE1,
         CHEST,
         WOOD, FISH, CRISPS
     };
@@ -42,6 +42,7 @@ class Texture_atlas {
         {TEXTURES::TEXTURE::NOTHING, {6,1}},
         {TEXTURES::TEXTURE::TREE_PART1, {0,2}},
         {TEXTURES::TEXTURE::TREE_PART2, {1,2}},
+        {TEXTURES::TEXTURE::ZOMBIE1,{2,2}},
         {TEXTURES::TEXTURE::CHEST, {0,3}},
         {TEXTURES::TEXTURE::WOOD, {0,4}},
         {TEXTURES::TEXTURE::FISH, {1,4}},
