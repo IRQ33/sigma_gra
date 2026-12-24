@@ -4,8 +4,8 @@
 
 #include "game.hpp"
 #include "SDL3/SDL.h"
-#include "utils/textureUtils.hpp"
-#include "Texture_atlas.hpp"
+#include "utils/TextureUtils.hpp"
+#include "TextureAtlas.hpp"
 #include "world/chunk.hpp"
 #include <print>
 #include <RmlUi/Core.h>
@@ -39,7 +39,7 @@ void game::run() {
         return;
     }
 
-    Texture_atlas::atlas().load("assets/spritebatch.png",renderer_);
+    TextureAtlas::atlas().load("assets/spritebatch.png",renderer_);
     this->texture_ = loadTexture("assets/file.png",renderer_);
     world_ = {200,200};
     running = true;

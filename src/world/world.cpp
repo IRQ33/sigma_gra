@@ -51,10 +51,13 @@ void World::update(float delta, SDL_Renderer *renderer, Camera &camera, Player& 
 
     for (auto& e : enemies) {
         e->render(renderer,camera);
-        if (auto z = dynamic_cast<zombie*>(e.get())) {
+        if (const auto z = dynamic_cast<zombie*>(e.get())) {
             z->update(player,this,delta);
         }
     }
+    std::erase_if(enemies, [](const std::unique_ptr<GameObject>& obj){
+        return obj->health<=0;
+    });
 }
 
 glm::vec2 toChunk(glm::vec2 vec) {
@@ -69,7 +72,7 @@ bool contains(std::vector<Chunk>& chunks_, float dx, float dy) {
     return false;
 }
 
-game_object *World::get_closest(glm::vec2 pos, float radius) const {
+GameObject *World::get_closest(glm::vec2 pos, float radius) const {
     auto chunk = getChunk(pos,this);
 
     for (const auto &obj : chunk->objects) {
@@ -110,35 +113,6 @@ Chunk* World::getChunkPos(glm::vec2 pos) {
 
     return nullptr;
 }
-
-
-//Deprecated and useless
-void World::moveEntity(const std::unique_ptr<game_object> &obj, Chunk &currentChunk, Chunk &nextChunk) {
-    for (int i =0; i<currentChunk.objects.size();i++) {
-        if (auto& ptr = currentChunk.objects.at(i); obj==ptr) {
-            nextChunk.objects.push_back(std::move(ptr));
-            currentChunk.objects.erase(currentChunk.objects.begin()+i);
-
-            const float x1 =currentChunk.x,y1=currentChunk.y;
-            const float x2 = nextChunk.x, y2 = nextChunk.y;
-            float dx = x2-x1;
-            float dy = y2-y1;
-            if (dy<0) {
-                this->y = currentChunk.y+Chunk::CHUNK_SIZE;
-            }else {
-                this->y = currentChunk.y;
-            }
-            if (dx<0) {
-                this->x = currentChunk.x+Chunk::CHUNK_SIZE;
-            }else {
-                this->x = currentChunk.x;
-            }
-
-            break;
-        }
-    }
-}
-
 
 const Chunk* getChunk(glm::vec2 pos, const World* world) {
     const auto posVec = toChunk(pos)* static_cast<float>(Chunk::CHUNK_SIZE); ;

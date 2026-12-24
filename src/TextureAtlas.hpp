@@ -7,7 +7,7 @@
 #include <map>
 
 #include "SDL3/SDL_render.h"
-#include "utils/textureUtils.hpp"
+#include "utils/TextureUtils.hpp"
 
 namespace TEXTURES {
     enum TEXTURE {
@@ -19,7 +19,7 @@ namespace TEXTURES {
     };
 }
 
-class Texture_atlas {
+class TextureAtlas {
     struct Point {
         int x{};
         int y{};
@@ -53,8 +53,8 @@ public:
     std::map<TEXTURES::TEXTURE,SDL_FRect> textures_;
 
     constexpr static int SIZE = 16;
-    static Texture_atlas& atlas() {
-        static Texture_atlas inst;
+    static TextureAtlas& atlas() {
+        static TextureAtlas inst;
         return inst;
     }
     void load(const std::string& path, SDL_Renderer* renderer) {

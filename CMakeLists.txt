@@ -91,10 +91,10 @@
             src/main.cpp
             src/game.cpp
             src/game.hpp
-            src/objects/game_object.hpp
-            src/objects/game_object.cpp
-            src/Texture_atlas.hpp
-            src/utils/textureUtils.hpp
+            src/objects/GameObject.hpp
+            src/objects/GameObject.cpp
+            src/TextureAtlas.hpp
+            src/utils/TextureUtils.hpp
             src/utils/PerlinNoise.hpp
             src/world/chunk.cpp
             src/world/chunk.hpp
@@ -105,12 +105,14 @@
             src/objects/tree.cpp
             src/objects/tree.hpp
             src/objects/IHittable.hpp
-            src/utils/math_utils.hpp
+            src/utils/MathUtils.hpp
             src/items/item.hpp
             src/items/item.cpp
             src/items/ItemDictionary.cpp
             src/objects/enemies/zombie.hpp
             src/objects/enemies/zombie.cpp
+            src/world/WaveSystem.cpp
+            src/world/WaveSystem.hpp
 
             src/rml/backends/RmlUi_Platform_SDL.cpp
             src/rml/backends/RmlUi_Platform_SDL.h

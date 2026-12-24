@@ -5,7 +5,7 @@
 #include "player.hpp"
 #include "../../game.hpp"
 #include "glm/detail/func_geometric.inl"
-#include "../../utils/math_utils.hpp"
+#include "../../utils/MathUtils.hpp"
 #include "../IHittable.hpp"
 
 
@@ -110,7 +110,7 @@ void Player::lookFor(World &world) {
     if (chunk==nullptr) {
         return;
     }
-    game_object* closest = nullptr;
+    GameObject* closest = nullptr;
     float closestDistance = RANGE;
 
 
@@ -143,11 +143,6 @@ void Player::addItem(std::vector<ItemStack> item_stacks) {
 }
 
 void Player::addItem(ItemStack &item_stack) {
-    std::println("Your inventory!");
-    for (ItemStack& s : inventory) {
-        std::println("You have {} wood ",s.amount);
-    }
-    std::println("End inventory");
     int amount = item_stack.amount;
     for (ItemStack& itemS : inventory) {
         if (itemS.item_!=nullptr && itemS.item_->name==item_stack.item_->name) {

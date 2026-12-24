@@ -2,7 +2,7 @@
 // Created by irq3 on 7.12.2026.
 //
 
-#include "game_object.hpp"
+#include "GameObject.hpp"
 #include "../game.hpp"
 #include "../world/world.hpp"
 #include "glm/common.hpp"
@@ -12,12 +12,12 @@ using glm::vec2;
 bool contains(std::vector<NodeBase>& vector, vec2 pos);
 float distance(vec2 v1, vec2 v2) ;
 
-void game_object::basic_render(SDL_Renderer* renderer, const Camera &camera) const {
+void GameObject::basic_render(SDL_Renderer* renderer, const Camera &camera) const {
     auto pos_camera = camera.toRenderer();
     SDL_FRect f_rect = {this->pos.x-pos_camera.x,
         this->pos.y-pos_camera.y,this->width,this->height};
-    const auto srcSet = Texture_atlas::atlas().getRect(textures.at(animationKey));
-    SDL_RenderTexture(renderer,Texture_atlas::atlas().getTexture(),&srcSet,&f_rect);
+    const auto srcSet = TextureAtlas::atlas().getRect(textures.at(animationKey));
+    SDL_RenderTexture(renderer,TextureAtlas::atlas().getTexture(),&srcSet,&f_rect);
 
     if (checked) {
         SDL_FRect outline = {this->pos.x - pos_camera.x,
@@ -35,11 +35,11 @@ void game_object::basic_render(SDL_Renderer* renderer, const Camera &camera) con
         SDL_SetRenderDrawColor(renderer, r, g, b, a);
     }
 }
-bool game_object::isDead() const {
+bool GameObject::isDead() const {
     return health<=0;
 }
 //works shitty but works, TODO: update it later
-std::vector<NodeBase> game_object::searchWay(NodeBase startNode, NodeBase goalNode, World& world) {
+std::vector<NodeBase> GameObject::searchWay(NodeBase startNode, NodeBase goalNode, World& world) {
     const float ts = static_cast<float>(Chunk::TILE_SIZE);
     startNode.pos = glm::floor(startNode.pos / ts) * ts;
     goalNode.pos  = glm::floor(goalNode.pos / ts) * ts;

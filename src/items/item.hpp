@@ -7,7 +7,7 @@
 #include <string>
 #include <SDL3/SDL.h>
 
-#include "../Texture_atlas.hpp"
+#include "../TextureAtlas.hpp"
 #include "glm/vec2.hpp"
 
 

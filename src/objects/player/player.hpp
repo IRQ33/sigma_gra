@@ -6,28 +6,28 @@
 
 #include <math.h>
 
-#include "../game_object.hpp"
+#include "../GameObject.hpp"
 #include "glm/vec2.hpp"
 #include "../../items/ItemDictionary.cpp"
 
 struct Camera;
 class World;
 
-class Player : public game_object{
+class Player : public GameObject{
 public:
     glm::vec2 velocity{};
     int health = 100;
     int hitAttack = 10;
     bool* test;
     bool* menu = nullptr;
-    game_object* target{};
+    GameObject* target{};
     World* world{};
     bool wantAttack;
     glm::vec2 direction;
     uint64_t lastTimeAttack;
     bool moved = false;
     int lvl=0;
-    Player(const glm::vec2 pos_, bool* test, bool* menu) : game_object(pos_),menu(menu){
+    Player(const glm::vec2 pos_, bool* test, bool* menu) : GameObject(pos_),menu(menu){
         this->pos = pos_;
         this->test = test;
         this->height = 32;
@@ -41,7 +41,7 @@ public:
     static constexpr int RANGE=100;
     static constexpr int ATTACK_TIME=500;
     static constexpr float angle = 45.f *(M_PI/180.0f);
-    game_object* checked = nullptr;
+    GameObject* checked = nullptr;
     ItemStack inventory[16];
 
 

@@ -5,20 +5,14 @@
 #pragma once
 
 #include <vector>
-#include "../Texture_atlas.hpp"
+#include "../TextureAtlas.hpp"
 #include "../items/item.hpp"
 #include "glm/vec2.hpp"
 #include <random>
 
 struct Camera;
 class World;
-inline std::random_device dev;
-inline std::mt19937 rng(dev());
 
-inline int getRandomCount(int min, int max) {
-    std::uniform_int_distribution<std::mt19937::result_type> dist(min,max);
-    return dist(rng);
-}
 
 struct NodeBase {
     glm::vec2 pos;
@@ -31,16 +25,16 @@ struct NodeBase {
 };
 
 
-class game_object {
+class GameObject {
 public:
-    game_object(glm::vec2 pos):pos(pos) {
+    GameObject(glm::vec2 pos):pos(pos) {
 
     }
     std::vector<NodeBase> searchWay(NodeBase startNode, NodeBase goalNode, World& world);
 
     float width{32.f};
     float height{32.f};
-    virtual ~game_object() = default;
+    virtual ~GameObject() = default;
     int health;
     bool checked = false;
     int animationKey{};

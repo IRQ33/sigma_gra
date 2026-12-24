@@ -12,9 +12,6 @@
 
 void zombie::render(SDL_Renderer *renderer, const Camera &camera) const {
     basic_render(renderer,camera);
-    if (checked) { // not checked!
-        std::println("We are checked!");
-    }
 }
 
 std::vector<ItemStack> zombie::getDrop() {
@@ -52,9 +49,6 @@ void zombie::update(Player& p, World* world, float dt) {
 }
 
 void zombie::hit() {
-
+    health-=5;
 }
 
-void zombie::goToPlayer() {
-
-}

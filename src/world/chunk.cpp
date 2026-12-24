@@ -5,7 +5,7 @@
 #include "chunk.hpp"
 
 #include "../game.hpp"
-#include "../Texture_atlas.hpp"
+#include "../TextureAtlas.hpp"
 #include "../utils/PerlinNoise.hpp"
 #include "../objects/tree.hpp"
 #include <random>
@@ -39,7 +39,7 @@ SDL_FRect& getTexture(TILES tiles) {
             break;
     }
 
-    return Texture_atlas::atlas().textures_[texture_];
+    return TextureAtlas::atlas().textures_[texture_];
 }
 
 void Chunk::render(SDL_Renderer *renderer, Camera& camera) const {
@@ -51,15 +51,18 @@ void Chunk::render(SDL_Renderer *renderer, Camera& camera) const {
                 y + dy * TILE_SIZE - pos.y,
                 TILE_SIZE, TILE_SIZE
             };
-            SDL_RenderTexture(renderer, Texture_atlas::atlas().getTexture(),
+            SDL_RenderTexture(renderer, TextureAtlas::atlas().getTexture(),
                               &getTexture(tiles_[dx][dy]), &dst);
         }
     }
 }
 void Chunk::render_objects(SDL_Renderer *renderer, Camera &camera, Player& player)  {
     std::erase_if(objects,[&player](const auto& obj) {
-        if (!obj || obj->health<=0) {
+        if (obj->health<=0) {
             player.addItem(obj->getDrop());
+            if (obj.get()==player.checked) {
+                player.checked = nullptr;
+            }
             return true;
         }
         return false;

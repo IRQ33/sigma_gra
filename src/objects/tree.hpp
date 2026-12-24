@@ -3,13 +3,13 @@
 //
 
 #pragma once
-#include "game_object.hpp"
+#include "GameObject.hpp"
 #include "IHittable.hpp"
 
-class tree : public game_object, public IHittable{
+class tree : public GameObject, public IHittable{
 public:
     static constexpr int HEIGHT = 64;
-    tree(glm::vec2 pos_) : game_object(pos_) {
+    tree(glm::vec2 pos_) : GameObject(pos_) {
         this->height= HEIGHT;
         this->pos = pos_;
         textures.push_back(TEXTURES::TEXTURE::TREE_PART1);

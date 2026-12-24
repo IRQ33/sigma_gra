@@ -9,9 +9,10 @@
 #include <print>
 #include <random>
 #include <memory>
-#include "../objects/game_object.hpp"
+#include "../objects/GameObject.hpp"
 #include "../utils/PerlinNoise.hpp"
 #include <climits>
+#include <utility>
 
 struct Camera;
 
@@ -40,7 +41,7 @@ public:
     float y{};
     std::string seed;
     SDL_FRect rect;
-    std::vector<std::unique_ptr<game_object>> objects;
+    std::vector<std::unique_ptr<GameObject>> objects;
 
     Chunk(float dx, float dy) : x{dx}, y{dy} {
         noise.emplace(4);
@@ -50,7 +51,7 @@ public:
 
     }
 
-    Chunk(float dx, float dy, const std::string& seed) : x{dx}, y{dy},seed(seed) {
+    Chunk(float dx, float dy, std::string  seed) : x{dx}, y{dy},seed(std::move(seed)) {
         noise.emplace(toInt(this->seed));
         rect = {dx,dy,SIZE,SIZE};
     }

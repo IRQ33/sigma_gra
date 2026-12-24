@@ -24,7 +24,7 @@ class World {
 
 public:
     std::vector<Chunk> chunks{};
-    std::vector<std::unique_ptr<game_object>> enemies;
+    std::vector<std::unique_ptr<GameObject>> enemies;
 
     World(float dx, float dy):x{dx},y{dy} {
         generateMore({dx,dy});
@@ -36,9 +36,9 @@ public:
     TILES getTile(glm::vec2 pos) const;
 
 
-    [[nodiscard]] game_object* get_closest(glm::vec2 pos, float radius) const;
+    [[nodiscard]] GameObject* get_closest(glm::vec2 pos, float radius) const;
     [[nodiscard]] bool canGo(glm::vec2 pos, glm::vec2 size);
-    void moveEntity(const std::unique_ptr<game_object> &obj, Chunk& currentChunk, Chunk& nextChunk);
+    void moveEntity(const std::unique_ptr<GameObject> &obj, Chunk& currentChunk, Chunk& nextChunk);
 
     static constexpr int RENDER_DISTANCE=2;
 };
